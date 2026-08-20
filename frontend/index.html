@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">AI</div>
+            <span>Resume<span class="logo-highlight">Analyzer</span></span>
+        </div>
+
+        <div class="header-right">
+            <span class="status-dot"></span>
+            AI Ready
+        </div>
+    </header>
+
+
+    <!-- Main -->
+    <main class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+            <span class="badge">AI-POWERED RECRUITING</span>
+
+            <h1>
+                Analyze resumes in
+                <span>seconds.</span>
+            </h1>
+
+            <p>
+                Upload a candidate's resume and compare it against a job
+                description to instantly identify skills, experience,
+                strengths, gaps, and overall fit.
+            </p>
+        </section>
+
+
+        <!-- Input Section -->
+        <section class="input-grid">
+
+            <!-- Resume Upload -->
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Candidate Resume</h2>
+                        <p>Upload PDF or DOCX</p>
+                    </div>
+
+                    <span class="step">01</span>
+                </div>
+
+                <label class="upload-area" id="uploadArea">
+
+                    <input
+                        type="file"
+                        id="resumeFile"
+                        accept=".pdf,.doc,.docx"
+                        hidden
+                    >
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <h3>Drop your resume here</h3>
+
+                    <p>
+                        or <span>browse files</span>
+                    </p>
+
+                    <small>
+                        PDF, DOC, DOCX · Max 10MB
+                    </small>
+
+                </label>
+
+                <div id="fileInfo" class="file-info hidden">
+                    <div class="file-icon">PDF</div>
+
+                    <div class="file-details">
+                        <strong id="fileName">
+                            Resume.pdf
+                        </strong>
+
+                        <span id="fileSize">
+                            0 KB
+                        </span>
+                    </div>
+
+                    <button id="removeFile" class="remove-btn">
+                        ×
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- Job Description -->
+            <div class="card">
+
+                <div class="card-header">
+                    <div>
+                        <h2>Job Description</h2>
+                        <p>Paste the position requirements</p>
+                    </div>
+
+                    <span class="step">02</span>
+                </div>
+
+                <textarea
+                    id="jobDescription"
+                    placeholder="Paste the job description here...
+
+Example:
+Mechanical Engineer
+5+ years of experience
+SolidWorks
+FEA / ANSYS
+Bachelor's degree
+ASME experience preferred
+Nuclear experience preferred..."
+                ></textarea>
+
+                <div class="textarea-footer">
+                    <span id="characterCount">0 characters</span>
+
+                    <button
+                        class="clear-btn"
+                        id="clearJD"
+                    >
+                        Clear
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Analyze -->
+        <section class="analyze-section">
+
+            <button id="analyzeBtn" class="analyze-btn">
+
+                <span class="btn-text">
+                    Analyze Candidate
+                </span>
+
+                <span class="arrow">
+                    →
+                </span>
+
+            </button>
+
+            <p class="privacy-note">
+                Your resume is processed securely and is not stored
+                permanently.
+            </p>
+
+        </section>
+
+
+        <!-- Loading -->
+        <section id="loadingSection" class="loading-section hidden">
+
+            <div class="loader"></div>
+
+            <h3>Analyzing candidate...</h3>
+
+            <p>
+                Comparing experience, skills, education and job requirements.
+            </p>
+
+        </section>
+
+
+        <!-- Results -->
+        <section id="results" class="results hidden">
+
+            <div class="results-header">
+
+                <div>
+                    <span class="badge">ANALYSIS COMPLETE</span>
+
+                    <h2>Candidate Analysis</h2>
+
+                    <p>
+                        AI-generated assessment based on the resume and job
+                        description.
+                    </p>
+                </div>
+
+                <button
+                    id="newAnalysis"
+                    class="secondary-btn"
+                >
+                    + New Analysis
+                </button>
+
+            </div>
+
+
+            <!-- Score -->
+            <div class="score-grid">
+
+                <div class="score-card main-score">
+
+                    <p>Overall Match</p>
+
+                    <div class="score">
+                        <span id="scoreValue">82</span>
+                        <small>/100</small>
+                    </div>
+
+                    <div class="score-bar">
+                        <div
+                            id="scoreProgress"
+                            class="score-progress"
+                        ></div>
+                    </div>
+
+                    <strong id="recommendation">
+                        Strong Fit
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <h3>Candidate Summary</h3>
+
+                    <p id="candidateSummary">
+                        Experienced mechanical engineer with strong design
+                        experience, SolidWorks proficiency and relevant
+                        engineering background.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Skills -->
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <div class="result-title">
+                        <h3>Matched Skills</h3>
+                        <span class="count success-count">6</span>
+                    </div>
+
+                    <div
+                        id="matchedSkills"
+                        class="skill-list"
+                    ></div>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <div class="result-title">
+                        <h3>Missing / Weak Skills</h3>
+                        <span class="count warning-count">2</span>
+                    </div>
+
+                    <div
+                        id="missingSkills"
+                        class="skill-list"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Strengths & Concerns -->
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <div class="result-title">
+                        <h3>Strengths</h3>
+                    </div>
+
+                    <ul
+                        id="strengths"
+                        class="bullet-list"
+                    ></ul>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <div class="result-title">
+                        <h3>Concerns</h3>
+                    </div>
+
+                    <ul
+                        id="concerns"
+                        class="bullet-list concern-list"
+                    ></ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- Interview Questions -->
+            <div class="result-card interview-card">
+
+                <div class="result-title">
+
+                    <div>
+                        <h3>Recommended Interview Questions</h3>
+
+                        <p>
+                            Questions generated based on candidate gaps
+                            and the job requirements.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div id="questions"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            AI Resume Analyzer
+            <span>•</span>
+            Built for smarter recruiting
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
